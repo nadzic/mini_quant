@@ -22,7 +22,7 @@ from app.scoring.composite import ScoreBreakdown, rank_candidates, score_candida
 from app.screening.fundamental_filters import FundamentalThresholds, evaluate_fundamental_filters
 from app.screening.options_context import OptionsThresholds, evaluate_options_context
 from app.screening.technical_signals import TechnicalInputs, evaluate_technical_signals
-from app.services.watchlist import get_active_symbols
+from app.services.watchlist import get_candidate_symbols
 
 settings = get_settings()
 TModel = TypeVar("TModel")
@@ -77,7 +77,7 @@ def _market_history(db: Session, symbol: str, as_of_date: date, n: int = 260) ->
 
 
 def build_candidate_scores(db: Session, as_of_date: date) -> list[ScoreBreakdown]:
-    symbols = get_active_symbols(db)
+    symbols = get_candidate_symbols(db)
     vix = db.scalar(select(VixSnapshot).where(VixSnapshot.as_of_date == as_of_date))
     if not vix:
         return []

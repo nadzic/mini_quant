@@ -13,6 +13,7 @@ Signal-only daily LEAPS candidate screener.
 ## What It Does
 
 - Runs daily screening for a 50-100 ticker watchlist
+- Supports mixed watchlists (equities, FX, crypto, commodities, indices)
 - Ingests market, fundamentals, options-IV context, and VIX regime snapshots
 - Applies fundamental, technical, and options-context filters
 - Produces explainable composite scores and ranks Top N candidates
@@ -60,6 +61,7 @@ Core modules:
   - explainable reasons per candidate
 - Rules are versioned and stamped per run (`ruleset_version`)
 - Backtest/forward-test harness and promotion gate are included under `app/backtest/` and `app/safety/`
+- `watchlist.include_in_candidates` controls whether a symbol is scored as a LEAPS candidate while still staying in the active watchlist
 
 ## API Endpoints
 

@@ -25,7 +25,9 @@ class Watchlist(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     symbol: Mapped[str] = mapped_column(String(16), unique=True, index=True)
+    asset_class: Mapped[str] = mapped_column(String(24), default="EQUITY")
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    include_in_candidates: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
 
